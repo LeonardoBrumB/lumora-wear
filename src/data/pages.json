@@ -1,0 +1,69 @@
+{
+ "about": [
+  "About Lumora",
+  "Lumora is an online clothing store for everyday pieces: soft knits, easy layers, simple tops and activewear for women and men.",
+  "What we care about",
+  "We keep the range small and steady. Each piece is chosen because it is comfortable, easy to wear and easy to pair with what you already own.",
+  "Shipping",
+  "We ship across the United States. Delivery options and costs are shown at checkout before you pay.",
+  "Questions",
+  "Write to us any time on the contact page. A real person answers by email."
+ ],
+ "help-center": [
+  "Help Center",
+  "Quick answers to the most common questions.",
+  "How do I choose a size?",
+  "Each product page lists the available sizes. If you are between two sizes or unsure, write to us before ordering and we will help you choose.",
+  "Where is my order?",
+  "After your order ships, a confirmation with tracking is sent to the email you used at checkout.",
+  "Can I change or cancel an order?",
+  "Write to us as soon as possible with your order number. If the order has not shipped yet, we will do our best to help.",
+  "How do I pay?",
+  "Payment is handled on a secure checkout page. You never type payment details on this site.",
+  "Still need help?",
+  "Use the contact page and we will get back to you by email."
+ ],
+ "shipping-and-returns": [
+  "Shipping & Returns",
+  "Draft: the store owner must review and confirm this page before launch.",
+  "1. Shipping",
+  "We ship to addresses in the United States. Shipping options, delivery estimates and costs are calculated at checkout.",
+  "2. Order tracking",
+  "When your order ships, you receive an email with tracking information.",
+  "3. Returns",
+  "If something is not right, contact us with your order number. The exact return window and conditions will be published here once the store owner confirms them.",
+  "4. Damaged or wrong items",
+  "If your order arrives damaged or incorrect, write to us with a photo and your order number and we will make it right."
+ ],
+ "terms-and-conditions": [
+  "Terms & Conditions",
+  "Draft: the store owner must review and confirm this page before launch.",
+  "1. About these terms",
+  "These terms apply when you browse or buy from the Lumora website. By placing an order you agree to them.",
+  "2. Products and prices",
+  "Product details, prices and availability are shown on each product page and may change. Prices are in US dollars. Taxes and shipping are calculated at checkout.",
+  "3. Orders and payment",
+  "An order is confirmed when payment is accepted and you receive a confirmation email. Payment is processed on a secure third-party checkout page.",
+  "4. Shipping and returns",
+  "See the Shipping & Returns page for how orders are delivered and how to ask for a return.",
+  "5. Contact",
+  "Questions about these terms can be sent through the contact page."
+ ],
+ "privacy-policy": [
+  "Privacy Policy",
+  "Draft: the store owner must review and confirm this page before launch.",
+  "1. Information we collect",
+  "When you create an account, place an order, join the newsletter or contact us, we may collect your name, email address, shipping address and order details.",
+  "2. Payments",
+  "Payment details are entered on a secure checkout page run by our payment provider. This website does not store your card number.",
+  "3. How we use information",
+  "We use your information to process and deliver orders, answer your questions, and, if you subscribed, send you the newsletter. You can unsubscribe at any time.",
+  "4. Cookies",
+  "The site uses only the cookies needed to keep your bag and sign-in working.",
+  "5. Your choices",
+  "You can ask us to access, correct or delete your information through the contact page."
+ ],
+ "contact": [
+  "Contact"
+ ]
+}
