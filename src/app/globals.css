@@ -205,3 +205,12 @@ header .btn:hover { background: transparent; opacity: .65; }
 .plate img { mix-blend-mode: multiply; }
 .pv .plate { background: #ebe7df; }
 
+
+/* model photos (AI preview) */
+.plate img.model { mix-blend-mode: normal; }
+.plate.on img.alt { opacity: 1; }
+.ai-tag { position: absolute; left: .6rem; top: .6rem; padding: .2rem .5rem; font-size: .68rem; background: var(--bg); color: var(--ink); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.plate.on .ai-tag { opacity: 1; }
+@media (hover: hover) { .group:hover .ai-tag { opacity: 1; } }
+.model-btn { position: absolute; right: .5rem; top: .5rem; min-height: 2.75rem; padding: 0 .8rem; font-size: .75rem; background: color-mix(in oklab, var(--bg) 88%, transparent); color: var(--ink); border-radius: 999px; cursor: pointer; }
+@media (hover: hover) { .model-btn { opacity: 0; transition: opacity .4s ease; } .group:hover .model-btn, .model-btn:focus-visible { opacity: 1; } }

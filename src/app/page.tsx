@@ -6,6 +6,7 @@ import Newsletter from "@/components/Newsletter";
 import DeptList, { type Dept } from "@/components/DeptList";
 import { CATEGORIES, countByCategory, getProducts, getTrending } from "@/lib/catalog";
 import { money, photo, photoSet, shortName } from "@/lib/format";
+import { LOOK } from "@/data/lookbook";
 
 // products, prices and stock come from Wix: rebuilt in the background at most every 5 minutes
 export const revalidate = 300;
@@ -34,6 +35,7 @@ export default async function Home() {
     return [{ slug, name: cat.name, blurb: cat.blurb, count: counts[slug] ?? items.length, img: photo(img(p, 0), 500), imgSmall: photo(img(p, 0), 160) }];
   });
   const story = find(/v-neck/i) ?? b;
+  const look = LOOK.slugs.flatMap((s) => all.find((p) => p.slug === s) ?? []);
 
   return (
     <>
@@ -98,6 +100,30 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      {/* SHOP THE LOOK: shown only while every piece is still in the store */}
+      {look.length === LOOK.slugs.length && (
+        <section className="mx-auto grid max-w-[76rem] items-center gap-10 px-5 pb-24 md:grid-cols-2 md:gap-16 md:px-10" aria-labelledby="look">
+          <figure className="rv">
+            <div className="look-pic plate aspect-[4/5]"><img className="main model" src={LOOK.photo} alt={LOOK.alt} width={791} height={991} loading="lazy" decoding="async" /></div>
+            <figcaption className="mt-2 text-xs text-soft">Photo generated with AI. Color and fit of the real items may differ.</figcaption>
+          </figure>
+          <div>
+            <h2 id="look" className="rv font-display text-5xl leading-none md:text-7xl">Shop the <em>look</em></h2>
+            <ul className="mt-8 border-t border-line">
+              {look.map((p) => (
+                <li key={p.id} className="border-b border-line">
+                  <Link href={`/product/${p.slug}`} className="group flex min-h-24 items-center gap-4 py-4">
+                    <span className="plate block h-20 w-16 shrink-0"><img className="main" src={photo(p.images[0], 160)} alt="" width={64} height={80} loading="lazy" /></span>
+                    <span className="min-w-0 flex-1"><span className="ulink">{shortName(p.name)}</span><span className="mt-1 block text-sm text-soft">{p.price !== p.priceMax && "From "}{money(p.price)}</span></span>
+                    <Icon name="arrow" size={18} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* EDITORIAL: the photograph opens as you scroll to it */}
       <section className="bg-panel">
