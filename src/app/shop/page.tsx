@@ -13,7 +13,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const page = Number.isInteger(n) && n > 1 && n <= 20 ? ` (page ${n})` : "";
   return {
     title: (cat ? cat.name : "Shop all clothing") + page,
-    description: cat ? `${cat.blurb} Browse ${cat.name} at Lumora.` : undefined,
+    description: cat ? `${cat.blurb} Browse ${cat.name} at Lumora.` : "Browse every product at Lumora, with filters and sorting.",
     alternates: { canonical: cat ? `/shop?category=${cat.slug}` : "/shop" },
   };
 }

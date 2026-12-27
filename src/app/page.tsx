@@ -53,7 +53,7 @@ export default async function Home() {
         </div>
 
         <div className="par absolute right-[6%] top-[30%] z-10 w-[44%] sm:top-[4%] sm:w-[24%] md:right-[8%]" style={{ "--py": "-90px" } as React.CSSProperties}>
-          <Link href={`/product/${a.slug}`} className="group block" aria-label={shortName(a.name)}>
+          <Link href={`/product/${a.slug}`} className="group block">
             <div className="hero-pic plate aspect-[3/4]"><img className="main" src={photo(img(a), 700)} srcSet={photoSet(img(a), [350, 520, 700])} sizes="(min-width:768px) 24vw, 40vw" alt={a.name} width={700} height={933} loading="eager" fetchPriority="high" /></div>
             <p className="mt-2 flex justify-between text-xs text-soft"><span className="truncate">{shortName(a.name)}</span><span>{money(a.price)}</span></p>
           </Link>
@@ -134,7 +134,7 @@ export default async function Home() {
             <p className="rv mt-7 max-w-md text-lg leading-relaxed text-soft">A small, steady edit of clothes you reach for first: easy shapes, soft fabrics and colors that sit well together.</p>
             <Link href="/shop" className="btn btn-ghost mt-9">Explore the edit <Icon name="arrow" size={16} /></Link>
           </div>
-          <Link href={`/product/${story.slug}`} className="group block lg:col-span-6 lg:order-1" aria-label={shortName(story.name)}>
+          <Link href={`/product/${story.slug}`} className="group block lg:col-span-6 lg:order-1">
             <div className="clip-view plate aspect-[4/5] max-h-[80vh] w-full"><img className="main" src={photo(img(story, 1), 1000)} srcSet={photoSet(img(story, 1), [500, 800, 1000])} sizes="(min-width:1024px) 50vw, 92vw" alt={story.name} width={1000} height={1250} loading="lazy" /></div>
             <p className="mt-3 flex justify-between text-sm text-soft"><span>{shortName(story.name)}</span><span>{money(story.price)}</span></p>
           </Link>

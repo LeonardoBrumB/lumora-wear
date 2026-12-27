@@ -2,7 +2,7 @@ export const money = (n: number) => new Intl.NumberFormat("en-US", { style: "cur
 
 /** Wix photo URL at another size (the Wix image service resizes on the fly). */
 export function photo(url: string, w = 600) {
-  return url.replace(/\/v1\/fit\/w_\d+,h_\d+,q_\d+\//, `/v1/fit/w_${w},h_${w},q_85/`);
+  return url.replace(/\/v1\/fit\/w_\d+,h_\d+,q_\d+\//, `/v1/fit/w_${w},h_${w},q_85${url.includes(".png/") ? ",enc_auto" : ""}/`);
 }
 
 /** The part of a Wix photo address that identifies the picture itself (same picture, any size). */

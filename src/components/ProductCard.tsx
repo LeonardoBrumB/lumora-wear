@@ -25,7 +25,7 @@ export default function ProductCard({ p, priority = false }: { p: Product; prior
         </div>
       </Link>
       {model && (
-        <button type="button" onClick={() => setOn(!on)} aria-pressed={on} className="model-btn" aria-label={`${on ? "Show item photo of" : "Show model wearing"} ${shortName(p.name)}`}>{on ? "Item" : "On model"}</button>
+        <button type="button" onClick={() => setOn(!on)} aria-pressed={on} className="model-btn" aria-label={`${on ? "Item" : "On model"}: ${shortName(p.name)}`}>{on ? "Item" : "On model"}</button>
       )}
       {quick && (
         <button onClick={async () => { if (!(await add({ productId: p.id, qty: 1 }))) setOpen(true); }} className="btn btn-spark !absolute inset-x-3 bottom-3 !min-h-11 translate-y-2 text-[.7rem] opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 max-md:!hidden [@media(hover:none)]:!hidden" aria-label={`Add ${shortName(p.name)} to bag`}>Quick add</button>
