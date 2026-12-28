@@ -18,11 +18,11 @@ export function Lines({ compact = false }: { compact?: boolean }) {
             {l.options && <p className="mt-0.5 text-sm text-soft">{l.options}</p>}
             <div className="mt-3 flex items-center gap-2">
               <div className="flex items-center border border-line">
-                <button className="grid size-9 place-items-center" onClick={() => setQty(l.id, l.qty - 1)} aria-label={`Decrease quantity of ${shortName(l.name)}`}><Icon name="minus" size={15} /></button>
+                <button className="grid size-11 place-items-center" onClick={() => setQty(l.id, l.qty - 1)} aria-label={`Decrease quantity of ${shortName(l.name)}`}><Icon name="minus" size={15} /></button>
                 <span className="w-7 text-center text-sm" aria-live="polite">{l.qty}</span>
-                <button className="grid size-9 place-items-center" onClick={() => setQty(l.id, l.qty + 1)} aria-label={`Increase quantity of ${shortName(l.name)}`}><Icon name="plus" size={15} /></button>
+                <button className="grid size-11 place-items-center" onClick={() => setQty(l.id, l.qty + 1)} aria-label={`Increase quantity of ${shortName(l.name)}`}><Icon name="plus" size={15} /></button>
               </div>
-              <button className="grid size-9 place-items-center text-soft transition hover:text-ink" onClick={() => remove(l.id)} aria-label={`Remove ${shortName(l.name)}`}><Icon name="trash" size={17} /></button>
+              <button className="grid size-11 place-items-center text-soft transition hover:text-ink" onClick={() => remove(l.id)} aria-label={`Remove ${shortName(l.name)}`}><Icon name="trash" size={17} /></button>
             </div>
           </div>
           <p>{money(l.unit * l.qty)}</p>
@@ -94,7 +94,7 @@ export default function CartDrawer() {
         className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-bg outline-none transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-line p-5">
           <h2 className="font-display text-2xl">Your bag {count > 0 && <span className="text-soft">({count})</span>}</h2>
-          <button onClick={() => setOpen(false)} className="grid size-10 place-items-center transition hover:opacity-60" aria-label="Close bag"><Icon name="x" /></button>
+          <button onClick={() => setOpen(false)} className="grid size-11 place-items-center transition hover:opacity-60" aria-label="Close bag"><Icon name="x" /></button>
         </div>
         <div data-lenis-prevent className="flex-1 overflow-y-auto px-5">
           {lines.length === 0 ? (

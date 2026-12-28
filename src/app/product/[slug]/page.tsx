@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div className="mx-auto max-w-[88rem] px-5 py-8 md:px-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
-        <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/shop" className="hover:text-ink">Shop</Link> / <Link href={`/shop?category=${p.category}`} className="hover:text-ink">{categoryName(p.category)}</Link>
+        <Link href="/" className="inline-block py-1 hover:text-ink">Home</Link> / <Link href="/shop" className="inline-block py-1 hover:text-ink">Shop</Link> / <Link href={`/shop?category=${p.category}`} className="inline-block py-1 hover:text-ink">{categoryName(p.category)}</Link>
       </nav>
       <ProductProvider p={p}>
       <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-20">

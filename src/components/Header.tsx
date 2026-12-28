@@ -81,7 +81,7 @@ export default function Header({ items, cats, freeFrom }: { items: Lite[]; cats:
           <button className="btn !min-h-11 !px-2 lg:hidden" onClick={() => { setMenu((v) => !v); setFind(false); }} aria-expanded={menu} aria-controls="cat-nav" aria-label="Menu"><Icon name={menu ? "x" : "menu"} /></button>
           <nav aria-label="Departments" className="hidden lg:block">
             <ul className="flex items-center gap-7 text-[.8rem] tracking-[.12em] uppercase">
-              {nav.slice(0, 5).map((c) => <li key={c.slug}><Link href={`/shop?category=${c.slug}`} className="ulink">{c.name}</Link></li>)}
+              {nav.slice(0, 5).map((c) => <li key={c.slug}><Link href={`/shop?category=${c.slug}`} className="inline-block py-1.5"><span className="ulink">{c.name}</span></Link></li>)}
             </ul>
           </nav>
           <ThemeToggle className="lg:ml-3" />
