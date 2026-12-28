@@ -1,5 +1,6 @@
 /* Cart API. The browser sends only WHICH product, WHICH option and HOW MANY. Prices, totals, stock and
    discounts are decided by Wix and sent back for display; nothing about money is ever read from the request. */
+import { withTimeout } from "@/lib/timeout";
 import { getProducts, type Product } from "@/lib/catalog";
 import { STORES_APP_ID, isHttps, json, saveSession, sameOrigin, sessionClient } from "@/lib/wix";
 
@@ -64,7 +65,7 @@ export async function GET(req: Request) {
   const client = await sessionClient(false);
   if (!client) return json(EMPTY);
   try {
-    const cart = await client.currentCart.getCurrentCart();
+    const cart = await withTimeout(client.currentCart.getCurrentCart());
     await saveSession(client, isHttps(new URL(req.url).origin));
     return json(await mapCart(cart));
   } catch (e) {
@@ -89,9 +90,9 @@ export async function POST(req: Request) {
   const client = await sessionClient(true);
   if (!client) return json({ error: "Could not start a session." }, 502);
   try {
-    const { cart } = await client.currentCart.addToCurrentCart({
+    const { cart } = await withTimeout(client.currentCart.addToCurrentCart({
       lineItems: [{ catalogReference: { appId: STORES_APP_ID, catalogItemId: p.id, options: { variantId: v.id } }, quantity: qty }],
-    });
+    }));
     await saveSession(client, isHttps(new URL(req.url).origin));
     return json(await mapCart(cart));
   } catch (e) {
@@ -109,8 +110,8 @@ export async function PATCH(req: Request) {
   if (!client) return json(EMPTY);
   try {
     const { cart } = quantity === 0
-      ? await client.currentCart.removeLineItemsFromCurrentCart([lineId])
-      : await client.currentCart.updateCurrentCartLineItemQuantity([{ _id: lineId, quantity }]);
+      ? await withTimeout(client.currentCart.removeLineItemsFromCurrentCart([lineId]))
+      : await withTimeout(client.currentCart.updateCurrentCartLineItemQuantity([{ _id: lineId, quantity }]));
     await saveSession(client, isHttps(new URL(req.url).origin));
     return json(await mapCart(cart));
   } catch (e) {
@@ -126,10 +127,10 @@ export async function DELETE(req: Request) {
   const client = await sessionClient(false);
   if (!client) return json(EMPTY);
   try {
-    if (b?.all === true) { await client.currentCart.deleteCurrentCart(); return json(EMPTY); }
+    if (b?.all === true) { await withTimeout(client.currentCart.deleteCurrentCart()); return json(EMPTY); }
     const lineId = idOf(b?.lineId);
     if (!lineId) return json({ error: "Invalid request." }, 400);
-    const { cart } = await client.currentCart.removeLineItemsFromCurrentCart([lineId]);
+    const { cart } = await withTimeout(client.currentCart.removeLineItemsFromCurrentCart([lineId]));
     await saveSession(client, isHttps(new URL(req.url).origin));
     return json(await mapCart(cart));
   } catch (e) {

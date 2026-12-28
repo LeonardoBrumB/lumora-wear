@@ -4,6 +4,7 @@
  */
 import { wixClient } from "./wix";
 import { mediaKey } from "./format";
+import { withTimeout } from "./timeout";
 
 export type Option = { name: string; choices: { value: string; inStock: boolean }[] };
 export type Variant = { id: string; choices: Record<string, string>; price: number; inStock: boolean; image?: string };
@@ -135,7 +136,7 @@ let inflight: Promise<Product[]> | null = null;
 
 export async function getProducts(): Promise<Product[]> {
   if (cache && Date.now() - cache.at < TTL) return cache.data;
-  inflight ??= loadFromWix()
+  inflight ??= withTimeout(loadFromWix(), 20000)
     .then((data) => { cache = { at: Date.now(), data }; return data; })
     .catch((e) => { if (cache) return cache.data; throw e; })
     .finally(() => { inflight = null; });

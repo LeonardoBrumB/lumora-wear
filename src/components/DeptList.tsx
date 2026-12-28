@@ -49,7 +49,7 @@ export default function DeptList({ items }: { items: Dept[] }) {
       <div ref={pic} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-30 hidden motion-reduce:!hidden [@media(hover:hover)]:block">
         <div className={`pv h-[22.5rem] w-[17rem] transition duration-500 ease-[cubic-bezier(.2,.7,.2,1)] ${hover && active >= 0 ? "scale-100 opacity-100" : "scale-90 opacity-0"}`} style={{ clipPath: hover && active >= 0 ? "inset(-30px)" : "inset(12% 8% 12% 8%)" }}>
           <div className="plate relative h-full w-full">
-            {items.map((d, i) => <img key={d.slug} src={d.img} alt="" width={256} height={320} className={`absolute inset-0 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} />)}
+            {items.map((d, i) => <img key={d.slug} src={d.img} alt="" width={256} height={320} loading="lazy" className={`absolute inset-0 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} />)}
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { withTimeout } from "@/lib/timeout";
 import { isHttps, isMember, json, saveSession, sessionClient } from "@/lib/wix";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +9,7 @@ export async function GET(req: Request) {
   const client = await sessionClient(false);
   if (!client) return json({ user: null });
   try {
-    const { member } = await client.members.getCurrentMember({ fieldsets: ["FULL"] });
+    const { member } = await withTimeout(client.members.getCurrentMember({ fieldsets: ["FULL"] }));
     if (!member) return json({ user: null });
     const email = member.loginEmail ?? member.contact?.emails?.[0] ?? "";
     const full = [member.contact?.firstName, member.contact?.lastName].filter(Boolean).join(" ");

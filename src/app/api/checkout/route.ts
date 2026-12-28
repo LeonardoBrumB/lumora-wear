@@ -1,5 +1,6 @@
 /* Checkout: the cart already lives in Wix, so this only asks Wix for a hosted checkout page and returns its address.
    Card and PayPal details are typed on the Wix page; this site never sees them. */
+import { withTimeout } from "@/lib/timeout";
 import { isHttps, json, sameOrigin, saveSession, sessionClient, siteOrigin } from "@/lib/wix";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +12,12 @@ export async function POST(req: Request) {
   if (!client) return json({ error: "Your bag is empty." }, 400);
   const origin = siteOrigin(req);
   try {
-    const { checkoutId } = await client.currentCart.createCheckoutFromCurrentCart({ channelType: "WEB" });
+    const { checkoutId } = await withTimeout(client.currentCart.createCheckoutFromCurrentCart({ channelType: "WEB" }));
     if (!checkoutId) return json({ error: "Could not start checkout." }, 502);
-    const { redirectSession } = await client.redirects.createRedirectSession({
+    const { redirectSession } = await withTimeout(client.redirects.createRedirectSession({
       ecomCheckout: { checkoutId },
       callbacks: { postFlowUrl: `${origin}/cart`, thankYouPageUrl: `${origin}/thank-you`, cartPageUrl: `${origin}/cart` },
-    });
+    }));
     await saveSession(client, isHttps(origin));
     const url = redirectSession?.fullUrl;
     if (!url || !url.startsWith("https://")) return json({ error: "Could not start checkout." }, 502);

@@ -2,6 +2,7 @@
    - The client ID is public by design (Wix OAuth for headless needs no secret), so it can live in code.
    - The visitor/member session is a Wix refresh token kept in an HttpOnly cookie: the browser JavaScript
      can never read it, and no price, total or discount is ever accepted from the browser. */
+import { withTimeout } from "./timeout";
 import { cookies } from "next/headers";
 import { createClient, OAuthStrategy, type Tokens } from "@wix/sdk";
 import { collections, products } from "@wix/stores";
@@ -46,7 +47,7 @@ export async function sessionClient(create = false): Promise<WixClient | null> {
   if (refresh) return wixClient({ accessToken: { value: "", expiresAt: 0 }, refreshToken: refresh });
   if (!create) return null;
   const client = wixClient();
-  client.auth.setTokens(await client.auth.generateVisitorTokens());
+  client.auth.setTokens(await withTimeout(client.auth.generateVisitorTokens()));
   return client;
 }
 
